@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffeaf2">
+  <meta name="description" content="Sebuah surat kecil untuk Lava. Terima kasih, 2026.">
+  <title>Thank You, 2026 — For Lava ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">
+    <span id="musicIcon">♫</span><span id="musicLabel">Play lofi</span>
+  </button>
+
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">A LITTLE THANK YOU NOTE</p>
+      <h1>Thank you,<br><span>2026.</span></h1>
+      <p class="hero-subtitle">For bringing someone as lovely as you into my life.</p>
+      <div class="hero-art" aria-label="Hati merah muda">♡</div>
+      <p class="tiny-note">made with a little bit of love, just for you</p>
+      <a class="scroll-cue" href="#story">scroll pelan-pelan ↓</a>
+    </section>
+
+    <section class="paper intro" id="story">
+      <p class="section-tag">TO MY FAVORITE PLOT TWIST</p>
+      <h2>Hai, Lava! 🌷</h2>
+      <p>Aku nggak tahu semua cerita apa yang akan dibawa tahun ini. Tapi ternyata, salah satu hal paling manis dari 2026 adalah kesempatan untuk mengenal kamu.</p>
+      <p>Di antara banyak hal yang terjadi, kehadiranmu jadi sesuatu yang ingin aku syukuri lebih lama.</p>
+      <div class="signature">one little reason to smile ♡</div>
+    </section>
+
+    <section class="memory">
+      <p class="section-tag">THINGS I’M THANKFUL FOR</p>
+      <h2>Hal-hal sederhana,<br>yang jadi istimewa.</h2>
+      <div class="memory-grid">
+        <article class="memory-card"><span>☁️</span><h3>Our talks</h3><p>Obrolan kecil yang kadang bikin hari terasa lebih ringan.</p></article>
+        <article class="memory-card"><span>🌼</span><h3>Your presence</h3><p>Terima kasih sudah hadir dan jadi bagian dari cerita tahun ini.</p></article>
+        <article class="memory-card"><span>🧸</span><h3>Little moments</h3><p>Hal sederhana yang mungkin biasa, tapi tetap aku ingat.</p></article>
+      </div>
+    </section>
+
+    <section class="letter-section">
+      <p class="section-tag">A LETTER, JUST FOR YOU</p>
+      <h2>Ada surat kecil nih...</h2>
+      <p class="muted">Ketuk amplopnya untuk membukanya.</p>
+      <button class="envelope-button" id="openLetter" type="button" aria-label="Buka surat untuk Lava">
+        <span class="envelope" id="envelope">💌</span>
+        <span class="tap-hint">tap to open</span>
+      </button>
+      <article class="letter paper" id="letter" hidden>
+        <p class="letter-date">DECEMBER 2026</p>
+        <h2>Dear Lava,</h2>
+        <p>Terima kasih sudah menjadi bagian dari tahun ini. Aku nggak pernah tahu sebelumnya kalau 2026 akan mempertemukanku dengan seseorang seperti kamu.</p>
+        <p>Terima kasih untuk waktu, cerita, tawa, perhatian, dan hal-hal kecil yang mungkin terlihat sederhana. Buat aku, semuanya punya tempat tersendiri.</p>
+        <p>Aku nggak bisa menebak bagaimana hari-hari ke depan akan berjalan. Tapi aku berharap kita masih punya banyak cerita baik untuk dikenang.</p>
+        <p>Semoga kamu selalu punya alasan untuk tersenyum, selalu dikelilingi hal-hal baik, dan nggak pernah lupa kalau kehadiranmu berarti.</p>
+        <p class="letter-last">Thank you for being you, Lava. ♡</p>
+        <p class="letter-sign">with warm wishes,<br>someone who's grateful to know you</p>
+      </article>
+    </section>
+
+    <section class="surprise-section">
+      <div class="paper surprise-card">
+        <p class="section-tag">ONE MORE LITTLE THING</p>
+        <h2>Can I send you<br>some love?</h2>
+        <p class="muted">Tombol ini punya kejutan kecil.</p>
+        <button class="primary-button" id="loveButton" type="button">Send a little love ♡</button>
+        <p class="surprise-message" id="surpriseMessage" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-heart">♡</div>
+      <p class="footer-title">2026 was sweeter because of you.</p>
+      <p>especially for Lava · made with love</p>
+      <p class="footer-small">a little page, for a lovely person.</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
