@@ -58,85 +58,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  let audioContext = null;
-  let musicTimer = null;
-  let musicIsPlaying = false;
-  let step = 0;
-
+  
   const musicToggle = document.getElementById("musicToggle");
   const musicLabel = document.getElementById("musicLabel");
   const musicIcon = document.getElementById("musicIcon");
-
-  const chords = [
-    [261.63, 329.63, 392, 493.88],
-    [220, 261.63, 329.63, 392],
-    [174.61, 220, 261.63, 329.63],
-    [196, 246.94, 293.66, 349.23]
-  ];
-
-  function playTone(frequency, start, duration, volume, type = "sine") {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const filter = audioContext.createBiquadFilter();
-
-    oscillator.type = type;
-    oscillator.frequency.setValueAtTime(frequency, start);
-    filter.type = "lowpass";
-    filter.frequency.value = 1200;
-
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(volume, start + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-
-    oscillator.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioContext.destination);
-    oscillator.start(start);
-    oscillator.stop(start + duration + 0.03);
-  }
-
-  function playLofiStep() {
-    if (!musicIsPlaying || !audioContext) return;
-
-    const now = audioContext.currentTime;
-    const chord = chords[Math.floor(step / 4) % chords.length];
-    const note = chord[step % chord.length];
-
-    if (step % 4 === 0) {
-      chord.forEach((frequency, index) => {
-        playTone(frequency, now, 1.65, 0.018 / (index + 1), "triangle");
-      });
-      playTone(chord[0] / 2, now, 1.2, 0.045);
-    }
-
-    playTone(note * 2, now, 0.42, 0.012);
-    step++;
-  }
-
-  
-if (musicToggle) {
   const bgMusic = document.getElementById("bgMusic");
 
-  musicToggle.addEventListener("click", async () => {
-    if (!bgMusic) {
-      showToast("File musik tidak ditemukan.");
-      return;
-    }
-
-    if (bgMusic.paused) {
-      try {
-        await bgMusic.play();
-        musicLabel.textContent = "Pause About You";
-        musicIcon.textContent = "Ⅱ";
-        musicToggle.setAttribute("aria-pressed", "true");
-      } catch (error) {
-        showToast("Lagu gagal diputar. Coba lagi.");
+  if (musicToggle && bgMusic) {
+    musicToggle.addEventListener("click", async () => {
+      if (bgMusic.paused) {
+        try {
+          await bgMusic.play();
+          musicLabel.textContent = "Pause About You";
+          musicIcon.textContent = "Ⅱ";
+          musicToggle.setAttribute("aria-pressed", "true");
+        } catch (error) {
+          showToast("Lagu gagal diputar. Coba lagi.");
+        }
+      } else {
+        bgMusic.pause();
+        musicLabel.textContent = "Play About You";
+        musicIcon.textContent = "♫";
+        musicToggle.setAttribute("aria-pressed", "false");
       }
-    } else {
-      bgMusic.pause();
-      musicLabel.textContent = "Play About You";
-      musicIcon.textContent = "♫";
-      musicToggle.setAttribute("aria-pressed", "false");
-    }
-  });
-}
+    });
+  }
+
+
+  
