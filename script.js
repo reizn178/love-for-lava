@@ -80,9 +80,10 @@ document.addEventListener("DOMContentLoaded", () => {
         musicLabel.textContent = "Play About You";
         musicIcon.textContent = "♫";
         musicToggle.setAttribute("aria-pressed", "false");
-          });
-  }
-});
+           }
+         });
+        }
+     });
     
   
 
