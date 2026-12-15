@@ -113,37 +113,30 @@ document.addEventListener("DOMContentLoaded", () => {
     step++;
   }
 
-  if (musicToggle) {
-    musicToggle.addEventListener("click", async () => {
-      try {
-        if (!audioContext) {
-          const AudioClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioClass) {
-            showToast("Browser tidak mendukung audio.");
-            return;
-          }
-          audioContext = new AudioClass();
-        }
+  
+if (musicToggle) {
+  const bgMusic = document.getElementById("bgMusic");
 
-        if (musicIsPlaying) {
-          musicIsPlaying = false;
-          clearInterval(musicTimer);
-          await audioContext.suspend();
-          musicLabel.textContent = "Play lofi";
-          musicIcon.textContent = "♫";
-          musicToggle.setAttribute("aria-pressed", "false");
-        } else {
-          await audioContext.resume();
-          musicIsPlaying = true;
-          playLofiStep();
-          musicTimer = setInterval(playLofiStep, 620);
-          musicLabel.textContent = "Pause lofi";
-          musicIcon.textContent = "Ⅱ";
-          musicToggle.setAttribute("aria-pressed", "true");
-        }
+  musicToggle.addEventListener("click", async () => {
+    if (!bgMusic) {
+      showToast("File musik tidak ditemukan.");
+      return;
+    }
+
+    if (bgMusic.paused) {
+      try {
+        await bgMusic.play();
+        musicLabel.textContent = "Pause About You";
+        musicIcon.textContent = "Ⅱ";
+        musicToggle.setAttribute("aria-pressed", "true");
       } catch (error) {
-        showToast("Audio belum bisa diputar. Coba lagi.");
+        showToast("Lagu gagal diputar. Coba lagi.");
       }
-    });
-  }
-});
+    } else {
+      bgMusic.pause();
+      musicLabel.textContent = "Play About You";
+      musicIcon.textContent = "♫";
+      musicToggle.setAttribute("aria-pressed", "false");
+    }
+  });
+}
